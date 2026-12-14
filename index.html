@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>AI Study Companion</title>
+<html lang="en"><head><meta charset="utf-8"><title>AI Study Companion</title><meta name="referrer" content="no-referrer"><link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="claude:search" content="AI Study Companion is a grade-based learning app for students in Grades 1 to 12. Students sign up, pick a grade, then study subjects and chapters, take quizzes, chat with a subject tutor, follow a daily study planner and build learning streaks. Similar to a smart school learning platform or study planner.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -22,13 +22,13 @@ label{display:block;margin:12px 0;font-weight:600;font-size:.92rem}
 .brand h1{font-size:2.6rem;color:#E8CC7A;margin:0 0 6px}.brand li{margin:6px 0}
 .box{padding:40px;max-width:460px;margin:auto;width:100%}
 .shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-nav{background:var(--card);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
 nav b{display:flex;align-items:center;gap:10px;font:700 1rem/1.2 'Playfair Display',Georgia,serif;padding:6px 8px 14px;margin-bottom:8px;border-bottom:2px solid var(--sun)}.ni{margin-right:8px}.hero{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 65%,var(--sun)));border-radius:20px;padding:20px;gap:18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(27,42,65,.18)}.hero .owl{background:rgba(255,255,255,.12)}
 nav a{display:block;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}
 nav a.on{background:var(--pri);color:var(--on)}
 main{padding:28px;max-width:960px;width:100%}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(27,42,65,.07)}
+.c{background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(27,42,65,.07)}
 .c.k{cursor:pointer}.c.k:hover{border-color:var(--pri)}
 .big{font-size:2.4rem;font-weight:800;line-height:1}
 .bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
@@ -50,8 +50,10 @@ nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:6;displa
 .ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative;flex:none}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.ring span{position:relative;font:700 1.2rem 'Playfair Display',serif}
 .fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--pri);color:var(--on);border:2px solid var(--sun);border-radius:999px;padding:11px 18px;font:700 .95rem 'Playfair Display',serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}.foot{margin-bottom:60px}
 .m.ty{font-style:italic;opacity:.7}.opt:hover:not([disabled]){border-color:var(--sun)}.burst{display:none}
-@media(prefers-reduced-motion:no-preference){.burst{display:block;position:fixed;top:-30px;font-size:1.6rem;z-index:20;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.m{animation:pop .25s}.c.k{transition:transform .15s,border-color .15s}.c.k:hover{transform:translateY(-3px);border-color:var(--sun)}.ring{transition:background .6s}.next{transition:transform .15s}.next:hover{transform:translateY(-2px)}}
-</style></head><body><div id="app"></div>
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;background:conic-gradient(from 0deg at 35% 35%,color-mix(in srgb,#3B6FD4 42%,transparent),color-mix(in srgb,var(--sun) 40%,transparent),color-mix(in srgb,#6B4FA0 38%,transparent),color-mix(in srgb,#2F6B4F 30%,transparent),color-mix(in srgb,#3B6FD4 42%,transparent));filter:blur(90px)}#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.fcard{border:2px solid var(--sun);border-radius:20px;min-height:200px;display:grid;place-content:center;text-align:center;padding:24px;margin:14px 0;cursor:pointer;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--sun) 14%,var(--card)))}
+@media(prefers-reduced-motion:no-preference){body::before{animation:spin 50s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.burst{display:block;position:fixed;top:-30px;font-size:1.6rem;z-index:20;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.m{animation:pop .25s}.c.k{transition:transform .15s,border-color .15s}.c.k:hover{transform:translateY(-3px);border-color:var(--sun)}.ring{transition:background .6s}.next{transition:transform .15s}.next:hover{transform:translateY(-2px)}}
+</style></head><body><canvas id="bg"></canvas><div id="app"></div>
 <script>
 const B={
 a:{English:[["Alphabet:the 26 letters that build every word","Phonics:sounds join together to read words","Nouns:names of people, places and things","Rhymes:words that end with the same sound"],["How many letters are in the English alphabet?|24;26;28|1|There are 26 letters, A to Z.","Which word is a noun?|Dog;Run;Quick|0|A dog is a thing, so dog is a noun."]],
@@ -121,17 +123,19 @@ NS("e","Business Studies",["Nature of Business","Forms of Business Organisation"
 NS("e","History",["Harappan Civilisation","Mauryan and Gupta Empires","Mughal Empire","Colonial India","Freedom Struggle","World Wars"],["A Harappan site is…|Mohenjo-daro;Hampi;Agra|0|Mohenjo-daro was a major city.","The Quit India Movement began in…|1942;1930;1857|0|It began in 1942."]);
 NS("e","Geography",["Physical Features of India","Climate","Natural Vegetation","Population","Resources","Map Work"],["The longest river in India is the…|Ganga;Yamuna;Cauvery|0|The Ganga.","India’s highest peak is…|Kangchenjunga;Mount Fuji;Kilimanjaro|0|Kangchenjunga."]);
 const IC={Hindi:"🪔",Tamil:"🌴",Art:"🎨","General Knowledge":"💡",Geography:"🗺️",History:"🏛️",Economics:"📊",Accountancy:"🧾","Business Studies":"💼","Computer Applications":"💻",Maths:"➗",English:"📖",Science:"🔬",Physics:"⚛️",Chemistry:"🧪",Biology:"🧬","Social Science":"🌍",Social:"🌍",EVS:"🌱",Computer:"💻","Computer Science":"💻"};
-const IN={home:"🏠",subjects:"📚",tutor:"🦉",planner:"🗓️",quizzes:"✏️",progress:"📈",ach:"🏆",streak:"🔥",settings:"⚙️",logout:"🚪"};
+const IN={home:"🏠",subjects:"📚",tutor:"🦉",planner:"🗓️",quizzes:"✏️",progress:"📈",ach:"🏆",streak:"🔥",settings:"⚙️",board:"🏅",focus:"⏱️",cards:"🗂️",logout:"🚪"};
 const COL=s=>["#3B6FD4","#2F6B4F","#B8892B","#9B2D30","#6B4FA0","#C2571A"][[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
-const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="AI Study Companion logo" style="flex:none"><rect width="64" height="64" rx="16" fill="#1B2A41"/><rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#B8892B" stroke-width="1.5"/><path d="M32 15 56 26 32 37 8 26Z" fill="#E8CC7A"/><path d="M19 32v10c0 4 6 7 13 7s13-3 13-7V32l-13 6Z" fill="#B8892B"/><path d="M56 26v13" stroke="#E8CC7A" stroke-width="2"/><circle cx="56" cy="41" r="2.5" fill="#E8CC7A"/><path d="M47 9l1.6 3.4L52 14l-3.4 1.6L47 19l-1.6-3.4L42 14l3.4-1.6Z" fill="#fff"/></svg>`;
-const NAV=[["home","Home"],["subjects","My Subjects"],["tutor","AI Tutor"],["planner","Study Planner"],["quizzes","Exercises and Quizzes"],["progress","My Progress"],["ach","Achievements"],["streak","Learning Streak"],["settings","Settings"],["logout","Logout"]];
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="AI Study Companion logo" style="flex:none"><defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A33"/><stop offset="1" stop-color="#2B55A0"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7B0"/><stop offset=".5" stop-color="#C9A24A"/><stop offset="1" stop-color="#8A6A1E"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lb)" stroke="url(#lg2)" stroke-width="2.4"/><circle cx="32" cy="32" r="26" fill="none" stroke="#E8CC7A" stroke-width=".6" opacity=".6"/><path d="M32 47C26 43 18 43 11 45V27c7-2 15-2 21 2Z" fill="#F6E7B0"/><path d="M32 47c6-4 14-4 21-2V27c-7-2-15-2-21 2Z" fill="url(#lg2)"/><path d="M32 29v18" stroke="#0E1A33" stroke-width="1.2"/><path d="M21 17 26 10M43 17 38 10M21 17 32 15 43 17" fill="none" stroke="#E8CC7A" stroke-width=".9"/><g fill="#E8CC7A"><circle cx="21" cy="17" r="1.8"/><circle cx="43" cy="17" r="1.8"/><circle cx="26" cy="10" r="1.5"/><circle cx="38" cy="10" r="1.5"/></g><path d="M32 8l2.3 5.7L40 16l-5.7 2.3L32 24l-2.3-5.7L24 16l5.7-2.3Z" fill="#fff"/></svg>`;
+const LOGO_V3=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="AI Study Companion logo" style="flex:none"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2A41"/><stop offset="1" stop-color="#3B6FD4"/></linearGradient></defs><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="url(#lg)" stroke="#E8CC7A" stroke-width="2"/><path d="M32 24 50 33 32 42 14 33Z" fill="#E8CC7A"/><path d="M22 37v7c0 3 4.5 5 10 5s10-2 10-5v-7l-10 5Z" fill="#B8892B"/><path d="M20 16 32 11 44 16" fill="none" stroke="#fff" stroke-width="1.5"/><g fill="#fff"><circle cx="20" cy="16" r="2.4"/><circle cx="32" cy="11" r="2.8"/><circle cx="44" cy="16" r="2.4"/></g></svg>`;
+const LOGO_OLD=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="AI Study Companion logo" style="flex:none"><rect width="64" height="64" rx="16" fill="#1B2A41"/><rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#B8892B" stroke-width="1.5"/><path d="M32 15 56 26 32 37 8 26Z" fill="#E8CC7A"/><path d="M19 32v10c0 4 6 7 13 7s13-3 13-7V32l-13 6Z" fill="#B8892B"/><path d="M56 26v13" stroke="#E8CC7A" stroke-width="2"/><circle cx="56" cy="41" r="2.5" fill="#E8CC7A"/><path d="M47 9l1.6 3.4L52 14l-3.4 1.6L47 19l-1.6-3.4L42 14l3.4-1.6Z" fill="#fff"/></svg>`;
+const NAV=[["home","Home"],["subjects","My Subjects"],["tutor","AI Tutor"],["planner","Study Planner"],["quizzes","Exercises and Quizzes"],["progress","My Progress"],["board","Leaderboard"],["focus","Focus Mode"],["cards","Flashcards"],["ach","Achievements"],["streak","Learning Streak"],["settings","Settings"],["logout","Logout"]];
 const mem={};
 const ld=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}return v||mem[k]||null};
 const sv=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const h=s=>{let x=5381;for(const c of "lumo"+s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
 const ymd=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let users=ld("lumo_users")||{},me=null,auth="login",su={},view="home",sel={s:null,t:null},chat=[],qz=null;
+let users=ld("asc_users")||ld("lumo_users")||{},me=null,auth="login",su={},view="home",sel={s:null,t:null},chat=[],qz=null;
 const band=g=>g<=2?"a":g<=5?"b":g<=8?"c":g<=10?"d":"e";
 const subs=()=>Object.keys(B[band(me.grade)]);
 const topics=s=>B[band(me.grade)][s][0].map(t=>{const[n,...r]=t.split(":");return{n,g:!r.length,note:r.join(":")||`learning ${n} one clear step at a time`}});
@@ -139,7 +143,7 @@ const bank=s=>B[band(me.grade)][s][1].map(q=>{const[t,o,i,w]=q.split("|");return
 const key=(s,n)=>me.grade+"|"+s+"|"+n;
 const isDone=(s,n)=>!!me.done[key(s,n)];
 const doneN=()=>Object.keys(me.done).length;
-const save=()=>{users[me.email]=me;sv("lumo_users",users)};
+const save=()=>{users[me.email]=me;sv("asc_users",users);pub()};
 const lvl=()=>Math.floor(me.xp/100)+1;
 const streakNow=()=>{if(!me.last)return 0;const y=ymd(new Date(Date.now()-864e5));return me.last===ymd()||me.last===y?me.streak:0};
 function touch(){const t=ymd();if(me.last!==t){me.streak=me.last===ymd(new Date(Date.now()-864e5))?me.streak+1:1;me.last=t;me.days.push(t)}}
@@ -153,7 +157,7 @@ const err=m=>{$("err").textContent=m;return false};
 /* ---------- auth ---------- */
 function authV(){
  let b;
- if(auth==="login")b=`<h2>Welcome back</h2><p class="mut">Log in with your email or username and your password.</p>${fld("id","Email or username")}${fld("pw","Password","password")}<div id="err" class="err"></div><button class="next" onclick="doLogin()">Next</button><p>New to Lumo? <a href="#" onclick="auth=1;su={};render();return false">Create an account</a></p>`;
+ if(auth==="login")b=`<h2>Welcome back</h2><p class="mut">Log in with your email or username and your password.</p>${fld("id","Email or username")}${fld("pw","Password","password")}<div id="err" class="err"></div><button class="next" onclick="doLogin()">Next</button><p>New to AI Study Companion? <a href="#" onclick="auth=1;su={};render();return false">Create an account</a></p>`;
  else{const n=auth;
   const f=n===1?fld("email","Email ID","email",su.email)+fld("pw","Create a password (6+ characters)","password"):
   n===2?fld("name","Your name","text",su.name)+fld("mobile","Mobile number","tel",su.mobile):
@@ -161,15 +165,15 @@ function authV(){
   `<label>Your grade<select id="grade">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${su.grade==i+1?"selected":""}>Grade ${i+1}</option>`).join("")}</select></label><label>Learning level<select id="level"><option>Beginner</option><option selected>Standard</option><option>Advanced</option></select></label><p class="mut">We’ll set up your subjects and chapters for this grade. You can change it later in Settings.</p>`;
   b=`<p class="mut">Step ${n} of 4</p><h2>${["","Your email and password","About you","Your username","Your grade"][n]}</h2>${f}<div id="err" class="err"></div>${n>1?`<button class="ghost" onclick="auth=${n-1};render()">Back</button>`:`<button class="ghost" onclick="auth='login';render()">Back to login</button>`}<button class="next" onclick="step(${n})">Next</button>`}
  return `<div class="auth"><div class="brand">${LOGO(88)}<h1>AI Study Companion</h1><p><i>A smarter way to learn, with a tutor by your side.</i></p><ul><li>AI-generated lessons for each grade</li><li>Personalised study schedules</li><li>Interactive quizzes</li><li>A tutor for every chapter</li><li>Streaks and achievements</li><li>Progress analysis</li></ul></div><div class="box">${b}</div></div>`}
-function doLogin(){const id=$("id").value.trim().toLowerCase(),pw=$("pw").value;if(!id||!pw)return err("Enter your email or username and password.");
+async function doLogin(){if(Date.now()<LK)return err("Too many attempts. Please wait 30 seconds.");const id=$("id").value.trim().toLowerCase(),pw=$("pw").value;if(!id||!pw)return err("Enter your email or username and password.");
  let u=users[id],f="pw";if(!u){u=Object.values(users).find(x=>x.user===id);f="upw"}
- if(!u)return err("Incorrect email, username or password. Please try again.");
- if(u[f]!==h(pw))return err("Incorrect email, username or password. Please try again.");
- me=u;view="home";sel={s:null,t:null};chat=[];render()}
-function step(n){const v=i=>$(i).value.trim();
- if(n===1){const e=v("email").toLowerCase(),p=$("pw").value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err("Enter a valid email ID, like name@example.com.");if(p.length<6)return err("Use at least 6 characters for the password.");if(users[e])return err("This email already has an account. Go back and log in.");su.email=e;su.pw=h(p)}
+ if(!u){if(++FL>=5){LK=Date.now()+3e4;FL=0}return err("Incorrect email, username or password. Please try again.")}
+ const ok=u.salt?await hp(pw,u.salt)===u[f]:h(pw)===u[f];if(!ok){if(++FL>=5){LK=Date.now()+3e4;FL=0}return err("Incorrect email, username or password. Please try again.")}FL=0;
+ me=u;view="home";sel={s:null,t:null};chat=[];lastXp=-1;pub();render()}
+async function step(n){const v=i=>$(i).value.trim();
+ if(n===1){const e=v("email").toLowerCase(),p=$("pw").value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err("Enter a valid email ID, like name@example.com.");if(p.length<6)return err("Use at least 6 characters for the password.");if(users[e])return err("This email already has an account. Go back and log in.");su.email=e;su.salt=rnd();su.pw=await hp(p,su.salt)}
  if(n===2){if(v("name").length<2)return err("Enter your name.");if(!/^\+?\d{7,15}$/.test(v("mobile").replace(/[\s-]/g,"")))return err("Enter a valid mobile number (7–15 digits).");su.name=v("name");su.mobile=v("mobile")}
- if(n===3){const u=v("user").toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))return err("Username: 3–20 letters, numbers or underscores.");if(Object.values(users).some(x=>x.user===u)||users[u])return err("That username is taken. Try another.");if($("upw").value.length<6)return err("Use at least 6 characters for the password.");su.user=u;su.upw=h($("upw").value)}
+ if(n===3){const u=v("user").toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))return err("Username: 3–20 letters, numbers or underscores.");if(Object.values(users).some(x=>x.user===u)||users[u])return err("That username is taken. Try another.");if($("upw").value.length<6)return err("Use at least 6 characters for the password.");su.user=u;su.upw=await hp($("upw").value,su.salt)}
  if(n===4){me={...su,grade:+$("grade").value,level:$("level").value,xp:0,streak:0,last:"",days:[],done:{},stats:{},scores:[],badges:[],asked:0,plan:null,ace:false};save();view="home";chat=[];render();return}
  auth=n+1;render()}
 
@@ -177,11 +181,11 @@ function step(n){const v=i=>$(i).value.trim();
 function render(){
  const A=$("app");
  if(!me){A.innerHTML=authV();return}
- const V={home,subjects,tutor,planner,quizzes,progress,ach,streak,settings}[view];
+ const V={home,subjects,tutor,planner,quizzes,progress,ach,streak,settings,board:boardV,focus:focusV,cards:cardsV}[view];
  A.innerHTML=`<div class="shell"><nav><b>${LOGO(36)}<span>AI Study Companion</span></b>${NAV.map(n=>`<a class="${view===n[0]?"on":""}" onclick="go('${n[0]}')"><span class="ni">${IN[n[0]]}</span>${n[1]}</a>`).join("")}</nav><main>${V()}${view==="subjects"&&sel.t!=null?"":`<div class="foot"><button class="next" onclick="nextView()">Next</button></div>`}</main>${view==="tutor"?"":`<button class="fab" onclick="go('tutor')">🦉 Ask your tutor</button>`}</div>`;
  if(view==="tutor"){const c=$("chat");c.scrollTop=c.scrollHeight}}
-function go(v){if(v==="logout"){me=null;auth="login";render();return}view=v;if(v==="subjects"){sel={s:null,t:null}}if(v==="quizzes")qz=null;render();scrollTo(0,0)}
-function nextView(){const o=NAV.slice(0,9).map(n=>n[0]);go(o[(o.indexOf(view)+1)%o.length])}
+function go(v){if(v==="logout"){me=null;chat=[];qz=null;auth="login";render();return}view=v;if(v==="subjects"){sel={s:null,t:null}}if(v==="quizzes")qz=null;render();scrollTo(0,0)}
+function nextView(){const o=NAV.slice(0,-1).map(n=>n[0]);go(o[(o.indexOf(view)+1)%o.length])}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const acc=s=>{const x=me.stats[me.grade+"|"+s];return x?pct(x.c,x.a):null};
 const compl=s=>pct(topics(s).filter(t=>isDone(s,t.n)).length,topics(s).length);
@@ -212,12 +216,18 @@ function finish(){const t=topics(sel.s)[sel.t];if(!isDone(sel.s,t.n)){me.done[ke
 
 /* ---------- tutor ---------- */
 const tsub=()=>sel.s||subs()[0];
-function tutor(){const s=tsub(),T=topics(s);if(!chat.length)chat=[{r:"b",t:`Hi ${me.name.split(" ")[0]}! I’m your ${s} tutor. Pick a chapter above or ask me anything about ${s}.`}];
+function tutor(){const s=tsub(),T=topics(s);if(!chat.length)chat=[{r:"b",t:`Hi ${me.name.split(" ")[0]}! I’m your ${s} tutor. Ask me anything: ${s}, other subjects, or something you’re just curious about.`}];
  return `<h2>AI Tutor</h2><div class="row"><label style="flex:1;min-width:150px">Subject<select onchange="sel={s:this.value,t:null};chat=[];render()">${subs().map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("")}</select></label><label style="flex:1;min-width:150px">Chapter<select onchange="sel.s=tsub();sel.t=this.value===''?null:+this.value;render()"><option value="">All chapters</option>${T.map((t,i)=>`<option value="${i}" ${sel.t===i?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label></div>
  <div class="chat" id="chat">${chat.map(m=>`<div class="m ${m.r} ${m.ty?"ty":""}">${esc(m.t)}</div>`).join("")}</div>
- <div>${["Explain simply","Give me an example","Quiz me","Why does it matter?"].map(c=>`<span class="chip" onclick="say('${c}')">${c}</span>`).join("")}</div>
- <div class="row" style="margin-top:10px"><input id="q" style="flex:1" placeholder="Ask about ${s}…" onkeydown="if(event.key==='Enter')say()"><button class="next" style="margin:0" onclick="say()">Send</button></div>`}
-function say(c){const q=c||$("q").value.trim();if(!q)return;chat.push({r:"u",t:q});chat.push({r:"b",t:"Thinking…",ty:1});render();setTimeout(()=>{chat.pop();chat.push({r:"b",t:reply(q)});save();render();const i=$("q");i&&i.focus()},900)}
+ <div>${["Explain simply","Give me an example","Quiz me","Study tips","Tell me a fun fact"].map(c=>`<span class="chip" onclick="say('${c}')">${c}</span>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><input id="q" style="flex:1" placeholder="Ask me anything…" onkeydown="if(event.key==='Enter')say()"><button class="next" style="margin:0" onclick="say()">Send</button></div>`}
+async function say(c){const q=c||$("q").value.trim();if(!q)return;chat.push({r:"u",t:q});chat.push({r:"b",t:"Thinking…",ty:1});render();let out;
+ if(SAMP){try{const s=tsub(),T=topics(s),tp=sel.t!=null?T[sel.t].n:"",hist=chat.slice(-9,-2).map(m=>(m.r==="u"?"Student: ":"Sage: ")+m.t).join("\n");
+  const r=await SAMP(`You are Sage, a warm, clever AI study companion for a Grade ${me.grade} student (${me.level} level). Current subject: ${s}${tp?", chapter: "+tp:""}. Answer ANY question the student asks, accurately and clearly, at a level that suits Grade ${me.grade}. For school topics, teach step by step with a short example. Keep it under 150 words, plain text, and end with a tiny follow-up question or tip. Never ask for or reveal personal details.\n\nConversation:\n${hist}\nStudent: ${q}\nSage:`,{cache:false,onText:({text})=>{const c=$("chat");if(!c)return;const e=c.querySelectorAll(".m");const l=e[e.length-1];l.textContent=text;l.classList.remove("ty");c.scrollTop=1e9}});
+  out=r.text;me.asked++;award(0)}catch(e){if(e&&e.code==="not_granted")SAMP=null}}
+ if(!out)out=reply(q);
+ chat.pop();chat.push({r:"b",t:out});save();render();const i=$("q");i&&i.focus()}
+function say_old(c){const q=c||$("q").value.trim();if(!q)return;chat.push({r:"u",t:q});chat.push({r:"b",t:"Thinking…",ty:1});render();setTimeout(()=>{chat.pop();chat.push({r:"b",t:reply(q)});save();render();const i=$("q");i&&i.focus()},900)}
 function reply(q){const s=tsub(),T=topics(s),l=q.toLowerCase();me.asked++;award(0);
  if(/^[\d\s+\-*/().x×÷^]+$/.test(q)&&/\d/.test(q)){try{const v=Function('"use strict";return ('+q.replace(/[x×]/g,"*").replace(/÷/g,"/").replace(/\^/g,"**")+")")();return `That equals ${+(+v).toFixed(4)}. Want me to walk through the steps?`}catch(e){}}
  if(/\b(hi|hello|hey)\b/.test(l))return `Hello! Which ${s} chapter shall we explore?`;
@@ -264,7 +274,33 @@ function progress(){const all=subs(),tot=all.reduce((a,s)=>a+topics(s).length,0)
 function ach(){return `<h2>Achievements</h2><div class="c"><b>Level ${lvl()}</b> · ${me.xp} XP<div class="bar"><i style="width:${me.xp%100}%;background:var(--sun)"></i></div><span class="mut">${100-me.xp%100} XP to level ${lvl()+1}</span></div><div class="g" style="margin-top:14px">${BD.map(b=>`<div class="c bd ${me.badges.includes(b[0])?"on":""}"><span>${b[1]}</span><br><b>${b[2]}</b><p class="mut">${b[3]}</p></div>`).join("")}</div>`}
 function streak(){const d=[];for(let i=13;i>=0;i--)d.push(ymd(new Date(Date.now()-i*864e5)));
  return `<h2>Learning Streak</h2><div class="c"><div class="big">🔥 ${streakNow()} day${streakNow()===1?"":"s"}</div><p>${streakNow()?"Finish a lesson or quiz today to keep it going.":"Complete a lesson or quiz today to start a new streak."}</p><p>${d.map(x=>`<span class="dot ${me.days.includes(x)?"on":""}" title="${x}"></span>`).join("")}</p><p class="mut">Last 14 days. Reach 3 and 7 days for badges.</p></div>`}
-function settings(){return `<h2>Settings</h2><div class="c">${fld("sn","Name","text",me.name)}<label>Grade<select id="sg">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${me.grade==i+1?"selected":""}>Grade ${i+1}</option>`).join("")}</select></label><label>Learning level<select id="sl">${["Beginner","Standard","Advanced"].map(x=>`<option ${me.level===x?"selected":""}>${x}</option>`).join("")}</select></label><p class="mut">Changing your grade swaps your subjects. Progress for other grades is kept.</p><button class="next" onclick="saveSet()">Save changes</button> <button class="ghost" onclick="go('logout')">Logout</button></div>`}
-function saveSet(){me.name=$("sn").value.trim()||me.name;me.grade=+$("sg").value;me.level=$("sl").value;me.plan=null;sel={s:null,t:null};chat=[];save();toast("Settings saved");render()}
+function settings(){return `<h2>Settings</h2><div class="c">${fld("sn","Name","text",me.name)}<label>Grade<select id="sg">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${me.grade==i+1?"selected":""}>Grade ${i+1}</option>`).join("")}</select></label><label>Learning level<select id="sl">${["Beginner","Standard","Advanced"].map(x=>`<option ${me.level===x?"selected":""}>${x}</option>`).join("")}</select></label><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="sh" style="width:auto;margin:0" ${me.hide?"checked":""}> Hide my username from the leaderboard</label><p class="mut">Changing your grade swaps your subjects. Progress for other grades is kept.</p><button class="next" onclick="saveSet()">Save changes</button> <button class="ghost" onclick="go('logout')">Logout</button></div>`}
+let DB=null,UID=null,SAMP=null,LB=[],lastXp=-1;
+(async()=>{try{const u=await claude.use("user");UID=u?await u.id():null;DB=await claude.use("db");SAMP=await claude.use("sample");if(DB)DB.collection("lb").orderBy("xp","desc").limit(10).onSnapshot(s=>{LB=s.docs.map(d=>d.data());if(me&&view==="board")render()})}catch(e){}pub()})();
+function pub(){try{if(DB&&UID&&me&&me.xp!==lastXp){const d=DB.doc("lb/"+UID);lastXp=me.xp;Promise.resolve(me.hide?d.delete():d.set({u:me.user,xp:me.xp})).catch(()=>{})}}catch(e){}}
+function boardV(){const m={};[...LB,...Object.values(users).filter(x=>!x.hide).map(x=>({u:x.user,xp:x.xp}))].forEach(x=>{if(x&&x.u)m[x.u]=Math.max(m[x.u]||0,+x.xp||0)});
+ const all=Object.entries(m).sort((a,b)=>b[1]-a[1]),top=all.slice(0,10),mi=all.findIndex(x=>x[0]===me.user);
+ return `<h2>Leaderboard</h2><p class="mut">Top 10 learners by XP. ${DB?"Shared across learners.":"Showing learners on this device."} Only usernames and points are shown.</p><div class="c">${top.map((x,i)=>`<div class="tl"><b style="width:36px">${["🥇","🥈","🥉"][i]||"#"+(i+1)}</b><span style="flex:1">${esc(x[0])}${x[0]===me.user?" (you)":""}</span><b>${x[1]} XP</b></div>`).join("")}</div>${mi>9?`<p class="mut">Your rank: #${mi+1} with ${all[mi][1]} XP</p>`:""}`}
+const FT={t:1500,on:0,id:0},fm=t=>String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+function focusV(){return `<h2>Focus Mode</h2><p class="mut">Study for 25 minutes without distractions to earn 30 XP and keep your streak.</p><div class="c" style="text-align:center"><div class="ring" id="fr" style="--p:${100-FT.t/15};width:190px;height:190px;margin:auto"><span id="ft" style="font-size:2.2rem">${fm(FT.t)}</span></div><button class="next" onclick="fgo()">${FT.on?"Pause":"Start focus"}</button> <button class="ghost" onclick="clearInterval(FT.id);FT.on=0;FT.t=1500;render()">Reset</button></div>`}
+function ftick(){if(FT.t>0)FT.t--;const a=$("ft");if(a){a.textContent=fm(FT.t);$("fr").style.setProperty("--p",100-FT.t/15)}if(FT.t<=0){clearInterval(FT.id);FT.on=0;FT.t=1500;award(30);burst();toast("Focus session done! +30 XP");if(view==="focus")render()}}
+function fgo(){if(FT.on){clearInterval(FT.id);FT.on=0}else{FT.on=1;FT.id=setInterval(ftick,1000)}render()}
+let FC={i:0,f:0};
+function cardsV(){const s=tsub(),D=topics(s).filter(t=>!t.g);if(!D.length)return `<h2>Flashcards</h2><div class="c">No cards for ${s} yet. Pick another subject.</div><label>Subject<select onchange="sel={s:this.value,t:null};FC={i:0,f:0};render()">${subs().map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("")}</select></label>`;
+ const k=((FC.i%D.length)+D.length)%D.length,t=D[k];
+ return `<h2>Flashcards</h2><label>Subject<select onchange="sel={s:this.value,t:null};FC={i:0,f:0};render()">${subs().map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("")}</select></label><div class="fcard" onclick="FC.f=!FC.f;render()"><small class="mut">${k+1} / ${D.length} · tap to flip</small><h2>${FC.f?esc(t.note):esc(t.n)}</h2></div><button class="ghost" onclick="FC.i--;FC.f=0;render()">Back</button><button class="next" onclick="award(2);FC.i++;FC.f=0;render()">Got it +2 XP</button>`}
+const rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hp(pw,salt){if(!(window.crypto&&crypto.subtle&&crypto.subtle.importKey))return h(salt+pw);const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(pw),"PBKDF2",false,["deriveBits"]),b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode(salt),iterations:150000,hash:"SHA-256"},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+let FL=0,LK=0;
+(function(){const c=document.getElementById("bg");if(!c)return;const x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,P=[],mx=-1e3,my=-1e3;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;P=[...Array(Math.min(80,Math.floor(W*H/16000)))].map(()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1+Math.random()*2}))}
+function dr(){x.clearRect(0,0,W,H);const ink=getComputedStyle(document.body).color;
+for(const p of P){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}}
+for(let i=0;i<P.length;i++){const a=P[i];for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.globalAlpha=(1-d/150)*.3;x.strokeStyle=ink;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+const m=Math.hypot(a.x-mx,a.y-my);if(m<200){x.globalAlpha=(1-m/200)*.7;x.strokeStyle="#C9A24A";x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+x.globalAlpha=.85;x.fillStyle="#C9A24A";x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill()}
+if(!still)requestAnimationFrame(dr)}
+addEventListener("resize",()=>{rs();if(still)dr()});addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});rs();dr()})();
+function saveSet(){me.name=$("sn").value.trim()||me.name;me.grade=+$("sg").value;me.level=$("sl").value;me.hide=$("sh").checked;lastXp=-1;me.plan=null;sel={s:null,t:null};chat=[];save();toast("Settings saved");render()}
 render();
 </script></body></html>

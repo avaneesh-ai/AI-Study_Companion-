@@ -7,7 +7,8 @@ A grade-based learning app for Grades 1–12, built as a single static HTML page
 ## Features
 - Sign up in 4 steps (email + password, name + mobile, username + password, grade + level) and log in with email or username
 - Subjects and chapters organised by grade band, with lessons adapted to grade and level
-- Subject-aware AI tutor (rule-based, runs in the browser)
+- Sage, an AI tutor that answers any question (live Claude AI when hosted as a Claude artifact; a basic built-in tutor elsewhere, such as GitHub Pages)
+- Leaderboard of the top 10 learners (username and XP only), Focus Mode timer and Flashcards
 - Quizzes: multiple choice and true/false with explanations and scores
 - Personalised daily study planner
 - XP, levels, badges and learning streaks
@@ -24,5 +25,5 @@ Open `index.html` in a browser.
 4. Your app will be live at `https://<your-username>.github.io/<repo-name>/`.
 
 ## Notes
-- Accounts and progress are stored in the browser's `localStorage` (demo only). Passwords are lightly hashed and are not secure; use a real backend for production.
+- Accounts and progress are stored in the browser's `localStorage`; passwords are salted and hashed (PBKDF2). See [PRIVACY.md](PRIVACY.md). Use a real backend for production.
 - Curriculum data lives in the `B` object near the top of the script in `index.html`. Add chapters with `AT(band, subject, [...])` and subjects with `NS(band, subject, topics, questions)`.
