@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Study Companion</title>
+<meta name="claude:search" content="AI Study Companion is a grade-based learning app for students in Grades 1 to 12. Students sign up, pick a grade, then study subjects and chapters, take quizzes, chat with a subject tutor, follow a daily study planner and build learning streaks. Similar to a smart school learning platform or study planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EA;--card:#FFFDF8;--ink:#1B2A41;--mut:#667085;--pri:#1B2A41;--on:#F4E3A8;--ok:#2F6B4F;--sun:#B8892B;--bad:#9B2D30;--line:#DDD5C3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151F;--card:#182030;--ink:#EFE8D6;--mut:#A5A9B4;--pri:#D8B35A;--on:#10151F;--line:#2C3548;--ok:#5FB48A;--sun:#D8B35A;--bad:#E27B7E}}
+:root[data-theme="dark"]{--bg:#10151F;--card:#182030;--ink:#EFE8D6;--mut:#A5A9B4;--pri:#D8B35A;--on:#10151F;--line:#2C3548;--ok:#5FB48A;--sun:#D8B35A;--bad:#E27B7E}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(circle at 10% 6%,color-mix(in srgb,var(--sun) 20%,transparent),transparent 36%),radial-gradient(circle at 94% 92%,color-mix(in srgb,var(--pri) 14%,transparent),transparent 42%),radial-gradient(color-mix(in srgb,var(--ink) 10%,transparent) 1px,transparent 1.3px);background-size:auto,auto,22px 22px;background-attachment:fixed;color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.2;margin:.2em 0 .4em}p{margin:.4em 0}.mut{color:var(--mut)}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--pri);outline-offset:1px}
+label{display:block;margin:12px 0;font-weight:600;font-size:.92rem}
+.next{background:var(--pri);color:var(--on);border:0;border-radius:12px;padding:12px 30px;box-shadow:0 3px 0 var(--sun);font:700 1rem 'Playfair Display',Georgia,serif;letter-spacing:.03em;cursor:pointer;margin-top:10px}
+.ghost{background:transparent;border:1.5px solid var(--sun);border-radius:12px;padding:10px 20px;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+.err{color:var(--bad);min-height:1.4em;font-weight:600}
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.brand{background:linear-gradient(160deg,#162236,#2E4A7A);color:#F3F1EA;padding:48px;display:flex;flex-direction:column;justify-content:center}
+.brand h1{font-size:2.6rem;color:#E8CC7A;margin:0 0 6px}.brand li{margin:6px 0}
+.box{padding:40px;max-width:460px;margin:auto;width:100%}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:var(--card);border-right:1px solid var(--line);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav b{display:flex;align-items:center;gap:10px;font:700 1rem/1.2 'Playfair Display',Georgia,serif;padding:6px 8px 14px;margin-bottom:8px;border-bottom:2px solid var(--sun)}.ni{margin-right:8px}.hero{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 65%,var(--sun)));border-radius:20px;padding:20px;gap:18px;margin-bottom:14px;box-shadow:0 10px 26px rgba(27,42,65,.18)}.hero .owl{background:rgba(255,255,255,.12)}
+nav a{display:block;padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}
+nav a.on{background:var(--pri);color:var(--on)}
+main{padding:28px;max-width:960px;width:100%}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(27,42,65,.07)}
+.c.k{cursor:pointer}.c.k:hover{border-color:var(--pri)}
+.big{font-size:2.4rem;font-weight:800;line-height:1}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.chat{height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.m{max-width:80%;padding:9px 13px;border-radius:14px}.m.b{background:var(--line)}.m.u{background:var(--pri);color:var(--on);align-self:flex-end}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;margin:8px 6px 0 0;cursor:pointer;background:var(--card);font-size:.88rem}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.foot{margin-top:28px;text-align:right}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dot{width:26px;height:26px;border-radius:7px;background:var(--line);display:inline-block;margin:3px}.dot.on{background:var(--sun)}
+.bd{text-align:center;opacity:.45}.bd.on{opacity:1}.bd span{font-size:2rem}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px}.bars i{flex:1;background:var(--pri);border-radius:5px 5px 0 0;min-height:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:700;z-index:9}
+.tl{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tl input{width:auto;margin:0}
+@media(max-width:800px){.auth,.shell{grid-template-columns:1fr}.brand{padding:28px}.brand h1{font-size:2.2rem}.box{padding:24px}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;z-index:6;display:flex;overflow-x:auto;border-right:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav b{display:none}nav a{white-space:nowrap;text-align:center;font-size:.72rem;padding:6px 10px}nav a .ni{display:block;font-size:1.3rem;margin:0 0 2px}main{padding:18px 18px 100px}.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.owl{font-size:3rem;line-height:1;width:84px;height:84px;display:grid;place-items:center;border-radius:50%;background:var(--pri);border:3px solid var(--sun);flex:none}.brand .owl{margin-bottom:14px;background:transparent}
+.bub{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:16px;padding:12px 16px;flex:1;min-width:200px;font-style:italic}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative;flex:none}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}.ring span{position:relative;font:700 1.2rem 'Playfair Display',serif}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--pri);color:var(--on);border:2px solid var(--sun);border-radius:999px;padding:11px 18px;font:700 .95rem 'Playfair Display',serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:5}.foot{margin-bottom:60px}
+.m.ty{font-style:italic;opacity:.7}.opt:hover:not([disabled]){border-color:var(--sun)}.burst{display:none}
+@media(prefers-reduced-motion:no-preference){.burst{display:block;position:fixed;top:-30px;font-size:1.6rem;z-index:20;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.m{animation:pop .25s}.c.k{transition:transform .15s,border-color .15s}.c.k:hover{transform:translateY(-3px);border-color:var(--sun)}.ring{transition:background .6s}.next{transition:transform .15s}.next:hover{transform:translateY(-2px)}}
+</style></head><body><div id="app"></div>
+<script>
+const B={
+a:{English:[["Alphabet:the 26 letters that build every word","Phonics:sounds join together to read words","Nouns:names of people, places and things","Rhymes:words that end with the same sound"],["How many letters are in the English alphabet?|24;26;28|1|There are 26 letters, A to Z.","Which word is a noun?|Dog;Run;Quick|0|A dog is a thing, so dog is a noun."]],
+Maths:[["Counting:finding how many, one by one","Addition:putting groups together","Subtraction:taking away from a group","Shapes:circles, squares and triangles"],["3 + 2 = ?|4;5;6|1|3 and 2 together make 5.","How many sides does a triangle have?|3;4;5|0|Tri means three."]],
+EVS:[["My Family:the people who care for us","Plants:they grow from seeds and need water and light","Animals:wild, pet and farm animals","Water:we need clean water every day"],["What do plants need to grow?|Water and sunlight;Only toys;Plastic|0|Plants make food from sunlight and water.","Which is a pet animal?|Lion;Dog;Tiger|1|Dogs live with people as pets."]]},
+b:{English:[["Grammar Basics:every sentence has a subject and a verb","Tenses:past, present and future time","Comprehension:read, then find the main idea","Essay Writing:introduction, body and conclusion"],["Which word is a verb?|Table;Jump;Blue|1|Jump shows an action.","What is the past tense of go?|Goed;Went;Going|1|Went is the irregular past of go."]],
+Maths:[["Multiplication:repeated addition","Fractions:equal parts of a whole","Measurement:length, weight and time","Geometry:lines, angles and shapes"],["6 × 7 = ?|42;36;48|0|6 groups of 7 make 42.","1/2 + 1/2 = ?|1/4;1;2|1|Two halves make one whole."]],
+Science:[["Plants and Photosynthesis:plants make food using sunlight","Human Body:organs work together as systems","Matter:solid, liquid and gas","Solar System:planets orbit the Sun"],["Which of these is a gas?|Ice;Air;Milk|1|Air is a mixture of gases.","Which planet do we live on?|Mars;Earth;Venus|1|We live on Earth."]],
+Social:[["Maps and Directions:north, south, east and west","Our Country:states, capital and culture","Community Helpers:people who serve us","Festivals:celebrations that bring people together"],["How many main directions are there?|2;4;6|1|North, south, east and west.","A doctor is a…|Community helper;Planet;Festival|0|Doctors help the community."]]},
+c:{English:[["Parts of Speech:nouns, verbs, adjectives and more","Reported Speech:telling what someone said","Letter Writing:formal and informal letters","Poetry Appreciation:theme, tone and imagery"],["‘Quickly’ is a…|Noun;Adverb;Verb|1|It describes how an action happens.","A letter to your principal is…|Formal;Informal;A poem|0|Use a formal tone for officials."]],
+Maths:[["Integers:positive and negative whole numbers","Algebra Basics:letters stand for unknown numbers","Ratio and Proportion:comparing quantities","Mensuration:area and perimeter"],["If x + 5 = 12, x = ?|6;7;8|1|12 − 5 = 7.","Area of a 4 by 3 rectangle?|7;12;14|1|Area = length × breadth = 12."]],
+Science:[["Cells:the basic unit of life","Force and Motion:pushes and pulls change movement","Acids and Bases:tested using litmus paper","Light:reflection and refraction"],["The basic unit of life is the…|Atom;Cell;Organ|1|All living things are made of cells.","Acids turn blue litmus…|Red;Green;Yellow|0|Acids turn blue litmus red."]],
+"Social Science":[["Ancient Civilisations:early cities and rivers","Democracy:people choose their leaders","Climate Zones:hot, temperate and cold regions","Resources:natural resources and their use"],["In a democracy, leaders are chosen by…|Birth;People;Force|1|Citizens vote.","Which is a renewable resource?|Coal;Sunlight;Oil|1|Sunlight never runs out."]],
+Computer:[["Input and Output:devices that send and show data","Internet Safety:protect your passwords and privacy","Spreadsheets:rows, columns and formulas","Intro to Coding:instructions a computer follows"],["Which is an input device?|Keyboard;Monitor;Speaker|0|A keyboard sends data in.","A set of steps to solve a problem is an…|Algorithm;Folder;Icon|0|That is an algorithm."]]},
+d:{English:[["Prose:reading stories and essays closely","Poetry:figures of speech and meaning","Grammar Tasks:editing, gap fill and transformation","Writing Skills:letters, articles and notices"],["‘Her smile was sunshine’ is a…|Simile;Metaphor;Pun|1|It compares without using like or as.","Which is a formal greeting?|Dear Sir;Hey;Yo|0|Dear Sir is formal."]],
+Maths:[["Quadratic Equations:ax² + bx + c = 0","Trigonometry:sin, cos and tan ratios","Statistics:mean, median and mode","Coordinate Geometry:distance and section formulas"],["Mean of 2, 4, 6?|3;4;5|1|12 ÷ 3 = 4.","sin 90° = ?|0;1;1/2|1|sin 90° is 1."]],
+Physics:[["Motion:speed, velocity and acceleration","Electricity:Ohm’s law says V = I × R","Light:mirrors, lenses and refraction","Work and Energy:W = F × d"],["Ohm’s law: V = ?|I × R;I ÷ R;R ÷ I|0|Voltage equals current times resistance.","SI unit of force?|Joule;Newton;Watt|1|Newton (N)."]],
+Chemistry:[["Chemical Reactions:reactants turn into products","Acids, Bases and Salts:pH measures acidity","Metals and Non-metals:properties and reactivity","Carbon Compounds:covalent bonding"],["pH of a neutral solution?|0;7;14|1|Pure water has pH 7.","Which is a noble gas?|Helium;Oxygen;Carbon|0|Helium is unreactive."]],
+Biology:[["Life Processes:nutrition, respiration, transport","Heredity:traits pass from parents to children","Control and Coordination:nerves and hormones","Reproduction:how living things make offspring"],["Which organelle releases energy?|Nucleus;Mitochondria;Ribosome|1|Mitochondria power the cell.","What carries genetic information?|DNA;Fat;Sugar|0|DNA stores genes."]],
+"Social Science":[["Nationalism:the rise of nations","Resources and Development:using resources wisely","Democratic Politics:power sharing and rights","Economics:money, sectors and development"],["GDP measures…|Rainfall;Economic output;Population|1|Gross Domestic Product.","Power sharing supports…|Democracy;Dictatorship;Isolation|0|It spreads power fairly."]]},
+e:{Physics:[["Kinematics:motion in a straight line and in a plane","Laws of Motion:F = m × a","Electrostatics:charges, fields and potential","Optics:ray and wave optics"],["Newton’s second law?|F = ma;F = mv;F = m/a|0|Force equals mass times acceleration.","Unit of charge?|Coulomb;Volt;Ohm|0|Coulomb (C)."]],
+Chemistry:[["Atomic Structure:protons, neutrons and electrons","Chemical Bonding:ionic, covalent and metallic","Thermodynamics:heat, work and enthalpy","Organic Chemistry:hydrocarbons and functional groups"],["Atomic number counts…|Protons;Neutrons;Only electrons|0|It is the number of protons.","Sharing electrons makes a…|Ionic bond;Covalent bond;Metallic bond|1|That is covalent bonding."]],
+Maths:[["Calculus:limits, derivatives and integrals","Matrices:arrays of numbers and their operations","Probability:chance from 0 to 1","Vectors:quantities with size and direction"],["d/dx of x² = ?|x;2x;x²|1|Power rule: 2x.","Probability of a certain event?|0;0.5;1|2|Certain means 1."]],
+Biology:[["Cell Division:mitosis and meiosis","Genetics:Mendel’s laws of inheritance","Human Physiology:digestion, breathing and circulation","Ecology:ecosystems and energy flow"],["Which division makes gametes?|Mitosis;Meiosis;Budding|1|Meiosis halves the chromosomes.","Producers in an ecosystem are…|Plants;Fungi;Lions|0|Plants make food."]],
+"Computer Science":[["Python Basics:variables, loops and functions","Data Structures:lists, stacks and queues","Databases and SQL:storing and querying data","Networks:how computers talk to each other"],["Which SQL command reads data?|SELECT;PUSH;PRINT|0|SELECT fetches rows.","Which structure is last-in, first-out?|Queue;Stack;Array|1|A stack."]]}};
+const AT=(b,n,t)=>B[b][n][0].push(...t),NS=(b,n,t,q)=>{B[b][n]=[t,q]};
+AT("a","English",["Verbs:action words like run and jump","Opposites:big and small, hot and cold","Simple Sentences:a sentence tells a full idea"]);
+AT("a","Maths",["Numbers to 100:reading and writing numbers","Money:coins and notes","Time:reading the clock","Patterns:shapes and numbers that repeat"]);
+AT("a","EVS",["Food:healthy food helps us grow","Weather:sunny, rainy and windy days","Our Senses:sight, hearing, smell, taste and touch","Safety:road and home safety"]);
+NS("a","Hindi",["Varnamala:the Hindi alphabet","Matras:signs that change vowel sounds","Simple Words:two and three letter words","Rhymes and Stories:learn through songs"],["Which is a Hindi vowel?|अ;क;म|0|अ is the first vowel.","The Hindi alphabet is called…|Varnamala;Matra;Kahani|0|Varnamala means row of letters."]);
+NS("a","Tamil",["Uyir Ezhuthu:the 12 vowels","Mei Ezhuthu:the 18 consonants","Simple Words:words built from letters","Rhymes:songs and short poems"],["How many vowels are in Tamil?|12;18;26|0|Tamil has 12 vowels (uyir ezhuthu).","How many consonants are in Tamil?|12;18;30|1|There are 18 mei ezhuthu."]);
+NS("a","Art",["Colours:red, yellow and blue are primary colours","Colour Mixing:two colours make a new one","Lines and Shapes:draw with lines","Craft:paper folding and clay"],["Red + yellow = ?|Orange;Green;Purple|0|Red and yellow make orange.","Which is a primary colour?|Blue;Green;Pink|0|Blue is a primary colour."]);
+NS("a","General Knowledge",["Days and Months:7 days in a week, 12 months in a year","National Symbols:flag, bird and animal","Colours Around Us","Good Habits:brush, wash hands, be kind"],["How many days are in a week?|5;7;10|1|There are 7 days.","India’s national bird is the…|Peacock;Crow;Parrot|0|The peacock is the national bird."]);
+AT("b","English",["Prepositions:words that show place","Punctuation:full stops, commas and question marks","Story Reading:characters, setting and plot","Vocabulary:synonyms and antonyms"]);
+AT("b","Maths",["Division:sharing equally","Decimals:numbers with a point","Time and Calendar","Data Handling:tables and bar graphs","Perimeter and Area"]);
+AT("b","Science",["Animals and Habitats","Food and Digestion","Force and Energy","Water Cycle:evaporation, clouds and rain","Weather and Seasons"]);
+AT("b","Social",["Early Humans","Rivers and Mountains","Government:from panchayat to Parliament","Transport and Communication"]);
+NS("b","Hindi",["Vyakaran:nouns and pronouns","Kahani:read and answer","Patra Lekhan:writing letters","Muhavare:common idioms"],["Hindi for water is…|पानी;रोटी;फल|0|पानी means water.","A noun names a…|Person, place or thing;Action;Colour|0|Nouns name things."]);
+NS("b","Tamil",["Peyar and Vinai:nouns and verbs","Poems:reciting with meaning","Moral Stories","Letter Writing"],["Tamil is mainly spoken in…|Tamil Nadu;Punjab;Assam|0|Tamil is the language of Tamil Nadu.","Amma means…|Mother;Father;Sister|0|Amma means mother."]);
+NS("b","Computer",["Parts of a Computer:CPU, monitor, keyboard and mouse","Typing Skills","Paint and Drawing","Safe Internet"],["The brain of the computer is the…|CPU;Mouse;Printer|0|The CPU processes data.","Which is an output device?|Printer;Mouse;Keyboard|0|A printer shows output."]);
+NS("b","General Knowledge",["India and Its States","Famous People","Sports","Inventions"],["The capital of India is…|New Delhi;Mumbai;Chennai|0|New Delhi.","Who invented the telephone?|Bell;Newton;Edison|0|Alexander Graham Bell."]);
+AT("c","English",["Tenses in Depth","Comprehension Passages","Essay and Story Writing","Vocabulary and Idioms"]);
+AT("c","Maths",["Fractions and Decimals","Geometry:triangles and angles","Data Handling","Exponents:powers of numbers","Linear Equations","Percentages and Profit"]);
+AT("c","Science",["Nutrition in Plants and Animals","Heat and Temperature","Electricity and Circuits","Chemical Changes","Sound:vibrations that we hear","Natural Resources and Pollution"]);
+AT("c","Social Science",["Medieval India","Rivers and Landforms","The Indian Constitution","Industrial Revolution"]);
+AT("c","Computer",["HTML Basics","Scratch Programming","Databases Intro","Cyber Ethics"]);
+NS("c","Hindi",["Vyakaran:sandhi, samas and kaal","Gadya:prose reading","Padya:poems and meanings","Nibandh:essay writing"],["Hindi for book is…|पुस्तक;कलम;मेज़|0|पुस्तक means book.","Kaal means…|Tense;Noun;Poem|0|Kaal is tense."]);
+NS("c","Tamil",["Ilakkanam:grammar basics","Thirukkural:couplets with meanings","Sangam Literature","Essay Writing"],["Thirukkural was written by…|Thiruvalluvar;Bharathiyar;Kamban|0|Thiruvalluvar wrote it.","How many couplets are in Thirukkural?|1330;1000;500|0|It has 1330 couplets."]);
+AT("d","English",["Reported Speech and Voices","Letter and Email Writing","Novel and Drama","Comprehension Skills"]);
+AT("d","Maths",["Real Numbers","Polynomials","Linear Equations in Two Variables","Triangles and Similarity","Circles","Surface Area and Volume","Probability","Arithmetic Progressions"]);
+AT("d","Physics",["Magnetic Effects of Current","Sources of Energy","Human Eye and Colours","Gravitation:force between masses"]);
+AT("d","Chemistry",["Periodic Classification","Atoms and Molecules:the mole concept","Structure of the Atom","Metallurgy"]);
+AT("d","Biology",["Tissues","Diversity in Living Organisms","Natural Resources","Our Environment:food chains and waste"]);
+AT("d","Social Science",["French Revolution","Federalism","Money and Credit","Agriculture"]);
+NS("d","Hindi",["Gadya Sankalan:prose","Kavya Khand:poetry","Vyakaran:grammar","Patra aur Nibandh:letters and essays"],["Kabir Das was a…|Poet;Scientist;Dancer|0|Kabir wrote dohas.","Opposite of दिन (day)?|रात;सुबह;धूप|0|The opposite of day is night."]);
+NS("d","Tamil",["Prose:essays and stories","Poetry:classical verse","Grammar:ilakkanam and yappu","Letter and Essay Writing"],["Silappatikaram is a…|Epic;Recipe;Map|0|It is a Tamil epic.","Who wrote Silappatikaram?|Ilango Adigal;Kamban;Avvaiyar|0|Ilango Adigal."]);
+NS("d","Computer Applications",["Java Basics:classes and objects","HTML:structure of a web page","Cyber Safety","Spreadsheet Functions"],["Java is a…|Programming language;Fruit;Browser|0|Java is a language.","HTML tags are written inside…|< >;{ };( )|0|Tags use angle brackets."]);
+AT("e","Physics",["Current Electricity","Magnetism","Waves","Thermodynamics:heat and work","Modern Physics:the photoelectric effect","Semiconductors","Gravitation","Work, Energy and Power"]);
+AT("e","Chemistry",["Solutions","Electrochemistry","Chemical Kinetics","Equilibrium","p-Block Elements","Biomolecules","Polymers","Coordination Compounds"]);
+AT("e","Maths",["Sets and Functions","Trigonometric Functions","Complex Numbers","Permutations and Combinations","Sequences and Series","Conic Sections","Integrals","Differential Equations"]);
+AT("e","Biology",["Photosynthesis","Plant Physiology","Evolution","Biotechnology","Human Reproduction","Molecular Basis of Inheritance"]);
+AT("e","Computer Science",["Object-Oriented Programming","Algorithms","Operating Systems","Cyber Security"]);
+NS("e","English",["Prose Studies","Poetry Analysis","Advanced Grammar","Writing:reports and articles"],["A report is written in a…|Formal tone;Slang;Emoji style|0|Reports are formal.","A simile compares using…|Like or as;Rhyme;Numbers|0|Like or as."]);
+NS("e","Economics",["Demand and Supply:price depends on both","National Income:GDP and GNP","Money and Banking","Government Budget","Indian Economy","Statistics for Economics"],["By the law of demand, demand rises when price…|Falls;Rises;Never changes|0|Lower price, higher demand.","GDP stands for…|Gross Domestic Product;General Daily Price;Great Data Plan|0|Gross Domestic Product."]);
+NS("e","Accountancy",["Basics of Accounting:recording business deals","Journal and Ledger","Trial Balance","Financial Statements","Depreciation","Partnership Accounts"],["Assets equal…|Liabilities + Capital;Sales − Cost;Cash only|0|The accounting equation.","Which book is written first?|Journal;Ledger;Balance sheet|0|Entries start in the journal."]);
+NS("e","Business Studies",["Nature of Business","Forms of Business Organisation","Management Principles","Marketing","Financial Markets","Consumer Protection"],["The 4 Ps of marketing include…|Product and Price;Pen and Paper;Play and Pause|0|Product, Price, Place, Promotion.","Sole proprietorship has…|One owner;Two owners;No owner|0|One person owns it."]);
+NS("e","History",["Harappan Civilisation","Mauryan and Gupta Empires","Mughal Empire","Colonial India","Freedom Struggle","World Wars"],["A Harappan site is…|Mohenjo-daro;Hampi;Agra|0|Mohenjo-daro was a major city.","The Quit India Movement began in…|1942;1930;1857|0|It began in 1942."]);
+NS("e","Geography",["Physical Features of India","Climate","Natural Vegetation","Population","Resources","Map Work"],["The longest river in India is the…|Ganga;Yamuna;Cauvery|0|The Ganga.","India’s highest peak is…|Kangchenjunga;Mount Fuji;Kilimanjaro|0|Kangchenjunga."]);
+const IC={Hindi:"🪔",Tamil:"🌴",Art:"🎨","General Knowledge":"💡",Geography:"🗺️",History:"🏛️",Economics:"📊",Accountancy:"🧾","Business Studies":"💼","Computer Applications":"💻",Maths:"➗",English:"📖",Science:"🔬",Physics:"⚛️",Chemistry:"🧪",Biology:"🧬","Social Science":"🌍",Social:"🌍",EVS:"🌱",Computer:"💻","Computer Science":"💻"};
+const IN={home:"🏠",subjects:"📚",tutor:"🦉",planner:"🗓️",quizzes:"✏️",progress:"📈",ach:"🏆",streak:"🔥",settings:"⚙️",logout:"🚪"};
+const COL=s=>["#3B6FD4","#2F6B4F","#B8892B","#9B2D30","#6B4FA0","#C2571A"][[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="AI Study Companion logo" style="flex:none"><rect width="64" height="64" rx="16" fill="#1B2A41"/><rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#B8892B" stroke-width="1.5"/><path d="M32 15 56 26 32 37 8 26Z" fill="#E8CC7A"/><path d="M19 32v10c0 4 6 7 13 7s13-3 13-7V32l-13 6Z" fill="#B8892B"/><path d="M56 26v13" stroke="#E8CC7A" stroke-width="2"/><circle cx="56" cy="41" r="2.5" fill="#E8CC7A"/><path d="M47 9l1.6 3.4L52 14l-3.4 1.6L47 19l-1.6-3.4L42 14l3.4-1.6Z" fill="#fff"/></svg>`;
+const NAV=[["home","Home"],["subjects","My Subjects"],["tutor","AI Tutor"],["planner","Study Planner"],["quizzes","Exercises and Quizzes"],["progress","My Progress"],["ach","Achievements"],["streak","Learning Streak"],["settings","Settings"],["logout","Logout"]];
+const mem={};
+const ld=k=>{let v=null;try{v=JSON.parse(localStorage.getItem(k))}catch(e){}return v||mem[k]||null};
+const sv=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const h=s=>{let x=5381;for(const c of "lumo"+s)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+const ymd=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let users=ld("lumo_users")||{},me=null,auth="login",su={},view="home",sel={s:null,t:null},chat=[],qz=null;
+const band=g=>g<=2?"a":g<=5?"b":g<=8?"c":g<=10?"d":"e";
+const subs=()=>Object.keys(B[band(me.grade)]);
+const topics=s=>B[band(me.grade)][s][0].map(t=>{const[n,...r]=t.split(":");return{n,g:!r.length,note:r.join(":")||`learning ${n} one clear step at a time`}});
+const bank=s=>B[band(me.grade)][s][1].map(q=>{const[t,o,i,w]=q.split("|");return{t,o:o.split(";"),i:+i,w}});
+const key=(s,n)=>me.grade+"|"+s+"|"+n;
+const isDone=(s,n)=>!!me.done[key(s,n)];
+const doneN=()=>Object.keys(me.done).length;
+const save=()=>{users[me.email]=me;sv("lumo_users",users)};
+const lvl=()=>Math.floor(me.xp/100)+1;
+const streakNow=()=>{if(!me.last)return 0;const y=ymd(new Date(Date.now()-864e5));return me.last===ymd()||me.last===y?me.streak:0};
+function touch(){const t=ymd();if(me.last!==t){me.streak=me.last===ymd(new Date(Date.now()-864e5))?me.streak+1:1;me.last=t;me.days.push(t)}}
+const BD=[["first","🌱","First lesson","Complete one lesson",()=>doneN()>=1],["s3","🔥","3-day streak","Learn 3 days in a row",()=>me.streak>=3],["s7","🚀","7-day streak","Learn 7 days in a row",()=>me.streak>=7],["ace","🎯","Quiz ace","Score 100% on a quiz",()=>me.ace],["x100","⭐","100 XP","Earn 100 XP",()=>me.xp>=100],["x500","🏆","500 XP","Earn 500 XP",()=>me.xp>=500],["five","📚","Chapter champion","Complete 5 lessons",()=>doneN()>=5],["ask","💡","Curious mind","Ask the tutor 5 questions",()=>me.asked>=5]];
+function award(xp){me.xp+=xp;touch();BD.forEach(b=>{if(!me.badges.includes(b[0])&&b[4]()){me.badges.push(b[0]);toast("New badge: "+b[2]+" "+b[1])}});save()}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const $=id=>document.getElementById(id);
+const fld=(id,l,t,v)=>`<label>${l}<input id="${id}" type="${t||"text"}" value="${esc(v||"")}" autocomplete="off"></label>`;
+const err=m=>{$("err").textContent=m;return false};
+
+/* ---------- auth ---------- */
+function authV(){
+ let b;
+ if(auth==="login")b=`<h2>Welcome back</h2><p class="mut">Log in with your email or username and your password.</p>${fld("id","Email or username")}${fld("pw","Password","password")}<div id="err" class="err"></div><button class="next" onclick="doLogin()">Next</button><p>New to Lumo? <a href="#" onclick="auth=1;su={};render();return false">Create an account</a></p>`;
+ else{const n=auth;
+  const f=n===1?fld("email","Email ID","email",su.email)+fld("pw","Create a password (6+ characters)","password"):
+  n===2?fld("name","Your name","text",su.name)+fld("mobile","Mobile number","tel",su.mobile):
+  n===3?fld("user","Choose a username","text",su.user)+fld("upw","Password for your username","password"):
+  `<label>Your grade<select id="grade">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${su.grade==i+1?"selected":""}>Grade ${i+1}</option>`).join("")}</select></label><label>Learning level<select id="level"><option>Beginner</option><option selected>Standard</option><option>Advanced</option></select></label><p class="mut">We’ll set up your subjects and chapters for this grade. You can change it later in Settings.</p>`;
+  b=`<p class="mut">Step ${n} of 4</p><h2>${["","Your email and password","About you","Your username","Your grade"][n]}</h2>${f}<div id="err" class="err"></div>${n>1?`<button class="ghost" onclick="auth=${n-1};render()">Back</button>`:`<button class="ghost" onclick="auth='login';render()">Back to login</button>`}<button class="next" onclick="step(${n})">Next</button>`}
+ return `<div class="auth"><div class="brand">${LOGO(88)}<h1>AI Study Companion</h1><p><i>A smarter way to learn, with a tutor by your side.</i></p><ul><li>AI-generated lessons for each grade</li><li>Personalised study schedules</li><li>Interactive quizzes</li><li>A tutor for every chapter</li><li>Streaks and achievements</li><li>Progress analysis</li></ul></div><div class="box">${b}</div></div>`}
+function doLogin(){const id=$("id").value.trim().toLowerCase(),pw=$("pw").value;if(!id||!pw)return err("Enter your email or username and password.");
+ let u=users[id],f="pw";if(!u){u=Object.values(users).find(x=>x.user===id);f="upw"}
+ if(!u)return err("Incorrect email, username or password. Please try again.");
+ if(u[f]!==h(pw))return err("Incorrect email, username or password. Please try again.");
+ me=u;view="home";sel={s:null,t:null};chat=[];render()}
+function step(n){const v=i=>$(i).value.trim();
+ if(n===1){const e=v("email").toLowerCase(),p=$("pw").value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err("Enter a valid email ID, like name@example.com.");if(p.length<6)return err("Use at least 6 characters for the password.");if(users[e])return err("This email already has an account. Go back and log in.");su.email=e;su.pw=h(p)}
+ if(n===2){if(v("name").length<2)return err("Enter your name.");if(!/^\+?\d{7,15}$/.test(v("mobile").replace(/[\s-]/g,"")))return err("Enter a valid mobile number (7–15 digits).");su.name=v("name");su.mobile=v("mobile")}
+ if(n===3){const u=v("user").toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))return err("Username: 3–20 letters, numbers or underscores.");if(Object.values(users).some(x=>x.user===u)||users[u])return err("That username is taken. Try another.");if($("upw").value.length<6)return err("Use at least 6 characters for the password.");su.user=u;su.upw=h($("upw").value)}
+ if(n===4){me={...su,grade:+$("grade").value,level:$("level").value,xp:0,streak:0,last:"",days:[],done:{},stats:{},scores:[],badges:[],asked:0,plan:null,ace:false};save();view="home";chat=[];render();return}
+ auth=n+1;render()}
+
+/* ---------- app shell ---------- */
+function render(){
+ const A=$("app");
+ if(!me){A.innerHTML=authV();return}
+ const V={home,subjects,tutor,planner,quizzes,progress,ach,streak,settings}[view];
+ A.innerHTML=`<div class="shell"><nav><b>${LOGO(36)}<span>AI Study Companion</span></b>${NAV.map(n=>`<a class="${view===n[0]?"on":""}" onclick="go('${n[0]}')"><span class="ni">${IN[n[0]]}</span>${n[1]}</a>`).join("")}</nav><main>${V()}${view==="subjects"&&sel.t!=null?"":`<div class="foot"><button class="next" onclick="nextView()">Next</button></div>`}</main>${view==="tutor"?"":`<button class="fab" onclick="go('tutor')">🦉 Ask your tutor</button>`}</div>`;
+ if(view==="tutor"){const c=$("chat");c.scrollTop=c.scrollHeight}}
+function go(v){if(v==="logout"){me=null;auth="login";render();return}view=v;if(v==="subjects"){sel={s:null,t:null}}if(v==="quizzes")qz=null;render();scrollTo(0,0)}
+function nextView(){const o=NAV.slice(0,9).map(n=>n[0]);go(o[(o.indexOf(view)+1)%o.length])}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const acc=s=>{const x=me.stats[me.grade+"|"+s];return x?pct(x.c,x.a):null};
+const compl=s=>pct(topics(s).filter(t=>isDone(s,t.n)).length,topics(s).length);
+function nextTopic(){for(const s of subs()){const t=topics(s).findIndex(t=>!isDone(s,t.n));if(t>-1)return{s,t}}return null}
+
+function home(){const nt=nextTopic(),p=me.plan&&me.plan.items.filter(i=>!i.done).slice(0,3);
+ const tot=subs().reduce((a,s)=>a+topics(s).length,0),pc=pct(doneN(),tot);
+ return `<div class="hero row"><div class="owl">🦉</div><div class="bub"><b>${greet()}, ${esc(me.name.split(" ")[0])}.</b> ${hint()}</div></div><p class="mut">Grade ${me.grade} · ${me.level} level · Level ${lvl()}</p><div class="c row" style="gap:18px;margin-bottom:14px"><div class="ring" style="--p:${pc}"><span>${pc}%</span></div><div><b>Your journey so far</b><p class="mut">${doneN()} of ${tot} chapters complete</p></div></div>
+ <div class="g"><div class="c"><div class="big">🔥 ${streakNow()}</div><p class="mut">day streak</p></div><div class="c"><div class="big">${me.xp}</div><p class="mut">XP earned</p></div><div class="c"><div class="big">${doneN()}</div><p class="mut">lessons completed</p></div></div>
+ <h3 style="margin-top:22px">Continue learning</h3>${nt?`<div class="c k" onclick="openT('${nt.s}',${nt.t})"><b>${IC[nt.s]||"📘"} ${nt.s}</b><p>${esc(topics(nt.s)[nt.t].n)}</p></div>`:`<div class="c">You finished every lesson for this grade. Great work!</div>`}
+ <h3 style="margin-top:22px">Today’s plan</h3>${p&&p.length?`<div class="c">${p.map(i=>`<p>${i.time} — ${esc(i.label)}</p>`).join("")}</div>`:`<div class="c k" onclick="go('planner')">No plan yet. Build your daily timetable.</div>`}`}
+function greet(){const x=new Date().getHours();return x<12?"Good morning":x<17?"Good afternoon":"Good evening"}
+function hint(){const n=nextTopic();if(!streakNow())return "Let’s start a streak with one short lesson today.";return n?`Next up: ${n.s}, ${topics(n.s)[n.t].n}. Shall we begin?`:"You have finished every chapter. Try a quiz to sharpen your memory."}
+function burst(){for(let i=0;i<18;i++){const e=document.createElement("span");e.className="burst";e.textContent=["⭐","✨","🎉","📘"][i%4];e.style.cssText=`left:${10+Math.random()*80}%;animation-delay:${Math.random()*.3}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+function openT(s,t){view="subjects";sel={s,t};render();scrollTo(0,0)}
+function subjects(){
+ if(sel.s==null)return `<h2>My Subjects</h2><p class="mut">Grade ${me.grade} curriculum</p><div class="g">${subs().map(s=>`<div class="c k" style="border-top:5px solid ${COL(s)}" onclick="sel={s:'${s}',t:null};render()"><div class="big">${IC[s]||"📘"}</div><b>${s}</b><div class="bar"><i style="width:${compl(s)}%"></i></div><span class="mut">${compl(s)}% done · ${topics(s).length} chapters</span></div>`).join("")}</div>`;
+ const s=sel.s,T=topics(s);
+ if(sel.t==null)return `<button class="ghost" onclick="sel={s:null,t:null};render()">All subjects</button><h2>${IC[s]||""} ${s}</h2>${T.map((t,i)=>`<div class="c k" style="margin:10px 0" onclick="sel.t=${i};render()"><b>${isDone(s,t.n)?"✅":"📄"} ${esc(t.n)}</b><p class="mut">${esc(t.note)}</p></div>`).join("")}`;
+ const t=T[sel.t],g=me.grade,L=me.level;
+ return `<button class="ghost" onclick="sel.t=null;render()">${s} chapters</button><h2>${esc(t.n)}</h2><p class="mut">AI lesson · Grade ${g} · ${L}</p>
+ <div class="c"><h3>The big idea</h3><p>${g<=2?"Let’s learn! ":""}${esc(t.n)} is about ${esc(t.note)}.</p>
+ <h3>${L==="Beginner"?"In simple words":L==="Advanced"?"Go deeper":"Explained"}</h3><p>${L==="Beginner"?`Think of ${esc(t.n)} like a story you already know. Say it out loud in one sentence.`:L==="Advanced"?`Ask why ${esc(t.n)} works, find one exception, and link it to another chapter of ${s}.`:`Break ${esc(t.n)} into small parts, learn each part, then connect them.`}</p>
+ <h3>Example</h3><p>${g<=5?`Look around your home. Where can you see ${esc(t.n)}?`:`Write one real-life example of ${esc(t.n)} and one exam-style question on it.`}</p>
+ <h3>Try it</h3><p>1. Read the big idea twice. 2. Explain it in your own words. 3. Answer two practice questions in the quiz.</p></div>
+ <div class="row"><button class="next" onclick="finish()">${isDone(s,t.n)?"Completed ✓":"Mark complete (+20 XP)"}</button><button class="ghost" style="margin-top:10px" onclick="view='tutor';render()">Ask the AI tutor</button><button class="ghost" style="margin-top:10px" onclick="startQuiz('${s}')">Practice quiz</button><button class="next" onclick="sel.t=(sel.t+1)%${T.length};render();scrollTo(0,0)">Next</button></div>`}
+function finish(){const t=topics(sel.s)[sel.t];if(!isDone(sel.s,t.n)){me.done[key(sel.s,t.n)]=1;award(20);burst();toast("+20 XP · lesson complete")}render()}
+
+/* ---------- tutor ---------- */
+const tsub=()=>sel.s||subs()[0];
+function tutor(){const s=tsub(),T=topics(s);if(!chat.length)chat=[{r:"b",t:`Hi ${me.name.split(" ")[0]}! I’m your ${s} tutor. Pick a chapter above or ask me anything about ${s}.`}];
+ return `<h2>AI Tutor</h2><div class="row"><label style="flex:1;min-width:150px">Subject<select onchange="sel={s:this.value,t:null};chat=[];render()">${subs().map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("")}</select></label><label style="flex:1;min-width:150px">Chapter<select onchange="sel.s=tsub();sel.t=this.value===''?null:+this.value;render()"><option value="">All chapters</option>${T.map((t,i)=>`<option value="${i}" ${sel.t===i?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label></div>
+ <div class="chat" id="chat">${chat.map(m=>`<div class="m ${m.r} ${m.ty?"ty":""}">${esc(m.t)}</div>`).join("")}</div>
+ <div>${["Explain simply","Give me an example","Quiz me","Why does it matter?"].map(c=>`<span class="chip" onclick="say('${c}')">${c}</span>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><input id="q" style="flex:1" placeholder="Ask about ${s}…" onkeydown="if(event.key==='Enter')say()"><button class="next" style="margin:0" onclick="say()">Send</button></div>`}
+function say(c){const q=c||$("q").value.trim();if(!q)return;chat.push({r:"u",t:q});chat.push({r:"b",t:"Thinking…",ty:1});render();setTimeout(()=>{chat.pop();chat.push({r:"b",t:reply(q)});save();render();const i=$("q");i&&i.focus()},900)}
+function reply(q){const s=tsub(),T=topics(s),l=q.toLowerCase();me.asked++;award(0);
+ if(/^[\d\s+\-*/().x×÷^]+$/.test(q)&&/\d/.test(q)){try{const v=Function('"use strict";return ('+q.replace(/[x×]/g,"*").replace(/÷/g,"/").replace(/\^/g,"**")+")")();return `That equals ${+(+v).toFixed(4)}. Want me to walk through the steps?`}catch(e){}}
+ if(/\b(hi|hello|hey)\b/.test(l))return `Hello! Which ${s} chapter shall we explore?`;
+ if(/quiz|test me|practice/.test(l))return `Open Exercises and Quizzes and pick ${s}. I’ll explain any answer you miss.`;
+ const t=sel.t!=null?T[sel.t]:T.find(x=>l.includes(x.n.toLowerCase().split(" ")[0]))||T.find(x=>x.n.toLowerCase().split(" ").some(w=>w.length>3&&l.includes(w)));
+ if(!t)return `I’m your ${s} tutor right now, so I’ll stay on it. Try asking about: ${T.map(x=>x.n).join(", ")}. You can also switch subject above.`;
+ const lv=me.level==="Beginner"?"Picture it with something from your day, then say it in one sentence.":me.level==="Advanced"?"Next, ask why it works and try a harder question on it.":"Split it into small parts and learn each one.";
+ if(/example/.test(l))return `Example for ${t.n}: ${me.grade<=5?"look around your home and spot where it appears.":"write a real-life case, then an exam-style question on it."} Remember: ${t.note}.`;
+ if(/matter|why/.test(l))return `${t.n} matters because it is a building block in ${s}: ${t.note}. Later chapters use it again.`;
+ return `${t.n}: ${t.note}. ${lv} Can you say it back in your own words?`}
+
+/* ---------- planner ---------- */
+function planner(){const p=me.plan||{mins:60,start:"17:00",goal:""};
+ return `<h2>Personal Study Planner</h2><p class="mut">We use your subjects, time, goal and unfinished lessons.</p><div class="c"><div class="row"><label style="flex:1">Minutes per day<select id="pm">${[30,45,60,90,120].map(m=>`<option ${p.mins==m?"selected":""}>${m}</option>`).join("")}</select></label><label style="flex:1">Start at<input id="ps" type="time" value="${p.start}"></label></div>${fld("pg","Your goal (e.g. pass the maths test)","text",p.goal)}<button class="next" onclick="mkPlan()">Build my plan</button></div>
+ ${me.plan?`<h3 style="margin-top:20px">Today’s timetable</h3><div class="c">${me.plan.items.map((i,k)=>`<div class="tl"><input type="checkbox" ${i.done?"checked":""} onchange="me.plan.items[${k}].done=this.checked;save()"><b>${i.time}</b><span>${esc(i.label)}</span></div>`).join("")||"Everything is complete!"}</div>`:""}`}
+function mkPlan(){const mins=+$("pm").value,start=$("ps").value||"17:00",goal=$("pg").value.trim();
+ const order=subs().slice().sort((a,b)=>(acc(a)??60)-(acc(b)??60));
+ const todo=[];order.forEach(s=>topics(s).forEach(t=>{if(!isDone(s,t.n))todo.push({s,t:t.n})}));
+ let [H,M]=start.split(":").map(Number),left=mins,items=[],ti=0;const tm=()=>String(H).padStart(2,"0")+":"+String(M).padStart(2,"0"),add=m=>{M+=m;H=(H+Math.floor(M/60))%24;M%=60};
+ const L=me.grade>5?20:15;
+ while(left>=L&&ti<todo.length&&items.length<8){const x=todo[ti++];items.push({time:tm(),label:`${x.s}: lesson on ${x.t} (${L} min)`,done:false});add(L);left-=L;if(left>=10){items.push({time:tm(),label:`${x.s}: 10-min quiz`,done:false});add(10);left-=10}}
+ if(!items.length)items.push({time:tm(),label:"Revise your weakest subject",done:false});
+ me.plan={mins,start,goal,items};save();render()}
+
+/* ---------- quizzes ---------- */
+function quizzes(){
+ if(!qz)return `<h2>Exercises and Quizzes</h2><p class="mut">Multiple choice and true or false, with explanations and a score.</p><div class="g">${subs().map(s=>`<div class="c k" style="border-top:5px solid ${COL(s)}" onclick="startQuiz('${s}')"><div class="big">${IC[s]||"📘"}</div><b>${s}</b><p class="mut">${acc(s)==null?"Not attempted":"Best accuracy "+acc(s)+"%"}</p></div>`).join("")}</div>`;
+ if(qz.done){const p=pct(qz.sc,qz.qs.length);return `<h2>Quiz complete</h2><div class="c"><div class="big">${qz.sc}/${qz.qs.length}</div><p>${p}% — ${p===100?"Perfect score!":p>=70?"Nice work. Keep it up.":"Review the chapters below, then try again."}</p><p class="mut">You earned ${qz.sc*5+(p===100?10:0)} XP.</p></div><button class="ghost" onclick="startQuiz('${qz.s}')">Try again</button><button class="ghost" onclick="qz=null;render()">All quizzes</button>`}
+ const q=qz.qs[qz.i];
+ return `<p class="mut">${qz.s} · Question ${qz.i+1} of ${qz.qs.length}</p><h3>${esc(q.t)}</h3>${q.o.map((o,k)=>`<button class="opt ${qz.a==null?"":k===q.i?"ok":k===qz.a?"no":""}" ${qz.a==null?`onclick="ans(${k})"`:"disabled"}>${esc(o)}</button>`).join("")}${qz.a!=null?`<div class="c"><b>${qz.a===q.i?"Correct!":"Not quite."}</b> ${esc(q.w)}</div><button class="next" onclick="nq()">Next</button>`:""}`}
+function startQuiz(s){const T=topics(s).filter(t=>!t.g),mc=bank(s),tf=[];
+ T.forEach((t,i)=>{const o=T[(i+1)%T.length],lie=Math.random()<.5&&o!==t;tf.push({t:`True or false: ${t.n} is about ${lie?o.note:t.note}.`,o:["True","False"],i:lie?1:0,w:lie?`False. ${t.n} is about ${t.note}.`:`True. ${t.n} is about ${t.note}.`})});
+ qz={s,qs:[...mc,...tf.sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5),i:0,sc:0,a:null,done:false};view="quizzes";render();scrollTo(0,0)}
+function ans(k){qz.a=k;if(k===qz.qs[qz.i].i)qz.sc++;render()}
+function nq(){qz.a=null;qz.i++;if(qz.i>=qz.qs.length){qz.done=true;const n=qz.qs.length,p=pct(qz.sc,n),kk=me.grade+"|"+qz.s,x=me.stats[kk]||{a:0,c:0};x.a+=n;x.c+=qz.sc;me.stats[kk]=x;me.scores.push({s:qz.s,p});if(p===100)me.ace=true;if(p>=70)burst();award(qz.sc*5+(p===100?10:0))}render()}
+
+/* ---------- progress, achievements, streak, settings ---------- */
+function progress(){const all=subs(),tot=all.reduce((a,s)=>a+topics(s).length,0),A=Object.entries(me.stats).filter(([k])=>k.startsWith(me.grade+"|")).reduce((a,[,v])=>[a[0]+v.a,a[1]+v.c],[0,0]);
+ const weak=all.filter(s=>acc(s)!=null&&acc(s)<70),last=me.scores.slice(-8);
+ return `<h2>My Progress</h2><div class="g"><div class="c"><div class="big">${doneN()}/${tot}</div><p class="mut">chapters completed</p></div><div class="c"><div class="big">${A[0]?pct(A[1],A[0])+"%":"–"}</div><p class="mut">quiz accuracy</p></div><div class="c"><div class="big">${me.scores.length}</div><p class="mut">quizzes taken</p></div></div>
+ <h3 style="margin-top:20px">By subject</h3>${all.map(s=>`<div class="c" style="margin:8px 0"><b>${s}</b> <span class="mut">· ${compl(s)}% chapters · ${acc(s)==null?"no quiz yet":acc(s)+"% accuracy"}</span><div class="bar"><i style="width:${compl(s)}%"></i></div></div>`).join("")}
+ <h3>Weak areas</h3><div class="c">${weak.length?weak.map(s=>`<p>⚠️ ${s}: ${acc(s)}% — revisit its chapters and retake the quiz.</p>`).join(""):"No weak areas yet. Take a few quizzes to find them."}</div>
+ <h3 style="margin-top:20px">Improvement over time</h3><div class="c">${last.length?`<div class="bars">${last.map(x=>`<i title="${x.s} ${x.p}%" style="height:${Math.max(x.p,4)}%"></i>`).join("")}</div><p class="mut">Your last ${last.length} quiz scores</p>`:"Your quiz scores will appear here."}</div>`}
+function ach(){return `<h2>Achievements</h2><div class="c"><b>Level ${lvl()}</b> · ${me.xp} XP<div class="bar"><i style="width:${me.xp%100}%;background:var(--sun)"></i></div><span class="mut">${100-me.xp%100} XP to level ${lvl()+1}</span></div><div class="g" style="margin-top:14px">${BD.map(b=>`<div class="c bd ${me.badges.includes(b[0])?"on":""}"><span>${b[1]}</span><br><b>${b[2]}</b><p class="mut">${b[3]}</p></div>`).join("")}</div>`}
+function streak(){const d=[];for(let i=13;i>=0;i--)d.push(ymd(new Date(Date.now()-i*864e5)));
+ return `<h2>Learning Streak</h2><div class="c"><div class="big">🔥 ${streakNow()} day${streakNow()===1?"":"s"}</div><p>${streakNow()?"Finish a lesson or quiz today to keep it going.":"Complete a lesson or quiz today to start a new streak."}</p><p>${d.map(x=>`<span class="dot ${me.days.includes(x)?"on":""}" title="${x}"></span>`).join("")}</p><p class="mut">Last 14 days. Reach 3 and 7 days for badges.</p></div>`}
+function settings(){return `<h2>Settings</h2><div class="c">${fld("sn","Name","text",me.name)}<label>Grade<select id="sg">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${me.grade==i+1?"selected":""}>Grade ${i+1}</option>`).join("")}</select></label><label>Learning level<select id="sl">${["Beginner","Standard","Advanced"].map(x=>`<option ${me.level===x?"selected":""}>${x}</option>`).join("")}</select></label><p class="mut">Changing your grade swaps your subjects. Progress for other grades is kept.</p><button class="next" onclick="saveSet()">Save changes</button> <button class="ghost" onclick="go('logout')">Logout</button></div>`}
+function saveSet(){me.name=$("sn").value.trim()||me.name;me.grade=+$("sg").value;me.level=$("sl").value;me.plan=null;sel={s:null,t:null};chat=[];save();toast("Settings saved");render()}
+render();
+</script></body></html>
