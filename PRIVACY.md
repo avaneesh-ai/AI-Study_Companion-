@@ -8,3 +8,5 @@
 - **Limits:** `localStorage` can be read by anyone who uses the same browser profile, and a static site cannot verify leaderboard scores. For a real school deployment, add a secure backend with proper authentication, server-side score checks and parental consent where the law requires it.
 
 To report a security problem, open a private security advisory on the repository.
+
+- **Voice and notes:** speech recognition is handled by the browser's own speech service and nothing is saved by this app. Notes are sent to the AI only when the learner presses an AI button.
